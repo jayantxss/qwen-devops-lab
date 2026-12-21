@@ -11,8 +11,8 @@ class ValidateDatasetTests(unittest.TestCase):
         repository_root = Path(__file__).resolve().parents[1]
         count, categories = validate_dataset(repository_root / "data" / "devops_sre_seed.jsonl")
 
-        self.assertEqual(count, 23)
-        self.assertGreaterEqual(len(categories), 10)
+        self.assertEqual(count, 800)
+        self.assertGreaterEqual(len(categories), 12)
 
     def test_invalid_json_reports_line_number(self):
         with tempfile.TemporaryDirectory() as directory:

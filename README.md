@@ -17,7 +17,7 @@ The included examples demonstrate safe, read-only troubleshooting patterns for K
 
 ### Open the notebook in Colab
 
-[Open the Qwen3-8B Unsloth notebook](https://colab.research.google.com/github/jayantxss/qwen-devops-lab/blob/main/notebooks/qwen3_8b_unsloth_colab.ipynb)
+[Open the Qwen3-8B Unsloth notebook](https://colab.research.google.com/github/jayantxss/qwen-devops-lab/blob/feature/qwen_fix_800/notebooks/qwen3_8b_unsloth_colab.ipynb)
 
 In Colab, select **Runtime → Change runtime type → T4 GPU** (if offered), then run cells from top to bottom. Colab GPU access, session duration, and storage depend on your account and current availability; a GPU is not guaranteed. The notebook checks for CUDA and stops with an explanation if it is unavailable.
 
@@ -40,6 +40,10 @@ In Colab, select **Runtime → Change runtime type → T4 GPU** (if offered), th
    PARAMETER num_ctx 8192
    ```
 
+   The 8,192-token setting is an inference context budget. It covers the prompt and
+   generated response together; place the most important incident context near the
+   beginning and avoid pasting secrets or private runbooks.
+
 6. In Terminal, from that folder:
 
    ```bash
@@ -57,7 +61,7 @@ Using the 24 GiB / 256 GB specifications you provided: a quantized 8B model is a
 
 ## Improve the data before relying on it
 
-The seed file has only a few examples per area. It is for demonstrating the workflow and should not be considered a useful production fine-tune. To improve it:
+The seed file has 800 synthetic examples, balanced across 12 areas. It demonstrates the workflow but should not be considered a dependable production fine-tune. To improve it:
 
 - Add a few hundred carefully reviewed, varied examples first; build toward a larger dataset only when the evaluation shows a need.
 - Use realistic but **synthetic or explicitly sanitized** cases. Never commit company incident logs, customer data, credentials, tokens, private keys, internal hostnames, or proprietary runbooks.
